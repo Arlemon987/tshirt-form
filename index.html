@@ -1,231 +1,282 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>T-Shirt Size Preference | Janata Bank</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T-Shirt Size Preference | Janata Bank</title>
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --secondary: #007bff;
+            --glass-bg: rgba(0, 0, 0, 0.1); /* Highly transparent glass */
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-pure: #ffffff;
+            --text-highlight: #00e5ff;
+            --shadow-heavy: 0 2px 10px rgba(0, 0, 0, 1);
+        }
 
-<style>
-:root {
-    --primary: #00d4ff;
-    --secondary: #007bff;
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
 
-    /* improved glass */
-    --glass-bg: rgba(255, 255, 255, 0.08);
-    --glass-border: rgba(255, 255, 255, 0.25);
+        body, html {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            background: #000 url('https://i.imgur.com/jPoUsHK.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text-pure);
+            overflow-x: hidden;
+        }
 
-    --text-pure: #ffffff;
-    --text-highlight: #00e5ff;
-    --shadow-heavy: 0 2px 8px rgba(0, 0, 0, 0.9);
-}
+        /* Reduced overlay opacity to let the image shine through */
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.6) 100%);
+            z-index: 0;
+        }
 
-* {
-    box-sizing: border-box;
-    transition: all 0.3s ease;
-}
+        .ambient-container {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
 
-body, html {
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
-    background: #000 url('https://i.imgur.com/jPoUsHK.jpeg') no-repeat center center fixed;
-    background-size: cover;
-    color: var(--text-pure);
-    overflow-x: hidden;
-}
+        .floating-shirt {
+            position: absolute;
+            font-size: 24px; /* Smaller floating icons */
+            opacity: 0.2;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.4));
+            animation: float 25s linear infinite;
+        }
 
-/* lighter overlay */
-.bg-overlay {
-    position: fixed;
-    inset: 0;
-    background: radial-gradient(circle at center,
-        rgba(0, 0, 0, 0.15) 0%,
-        rgba(0, 0, 0, 0.4) 100%);
-    z-index: 0;
-}
+        @keyframes float {
+            0% { transform: translate(-100px, 110vh) rotate(0deg); }
+            100% { transform: translate(110vw, -100px) rotate(360deg); }
+        }
 
-.ambient-container {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-}
+        .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 90%;
+            max-width: 800px; /* Reduced max-width by 20% from 1000px */
+            margin: auto;
+            padding: 40px 0 80px;
+            animation: fadeInUp 0.8s ease-out;
+        }
 
-.floating-shirt {
-    position: absolute;
-    font-size: 32px;
-    opacity: 0.2;
-    filter: drop-shadow(0 0 10px rgba(255,255,255,0.4));
-    animation: float 25s linear infinite;
-}
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-@keyframes float {
-    0% { transform: translate(-100px, 110vh) rotate(0deg); }
-    100% { transform: translate(110vw, -100px) rotate(360deg); }
-}
+        .layout-grid {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+        }
 
-.container {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
-    width: 90%;
-    max-width: 1000px;
-    margin: auto;
-    padding: 60px 0 100px;
-}
+        .card {
+            flex: 1;
+            background: var(--glass-bg);
+            backdrop-filter: blur(4px); 
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px; /* Slightly smaller radius */
+            padding: 24px; /* Reduced padding from 30px */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
 
-.layout-grid {
-    display: flex;
-    gap: 25px;
-    width: 100%;
-}
+        h2, h3 {
+            margin-top: 0;
+            text-align: center;
+            font-weight: 900;
+            font-size: 1.2rem; /* Scaled down header */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.8), 0 2px 8px black;
+        }
 
-/* 🔥 improved glass card */
-.card {
-    flex: 1;
-    background: linear-gradient(
-        135deg,
-        rgba(255,255,255,0.12),
-        rgba(255,255,255,0.05)
-    );
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+        .sub-title {
+            text-align: center;
+            font-size: 13px; /* Scaled down from 15px */
+            line-height: 1.5;
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.9);
+        }
 
-    border: 1.5px solid var(--glass-border);
-    border-radius: 24px;
-    padding: 30px;
+        .note {
+            font-size: 11px; /* Scaled down from 13px */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 900;
+            text-align: center;
+            background: rgba(255, 0, 0, 0.6); 
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
 
-    box-shadow:
-        0 10px 30px rgba(0,0,0,0.4),
-        inset 0 0 20px rgba(255,255,255,0.05);
+        .input-group {
+            margin-bottom: 14px;
+        }
 
-    position: relative;
-    overflow: hidden;
-}
+        input, select {
+            width: 100%;
+            padding: 12px 16px; /* Reduced padding */
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: rgba(0, 0, 0, 0.4); 
+            color: #ffffff;
+            font-size: 15px; /* Scaled down from 17px */
+            font-weight: 700;
+            outline: none;
+        }
 
-/* glass shine */
-.card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        120deg,
-        rgba(255,255,255,0.25),
-        transparent 40%
-    );
-    opacity: 0.2;
-    pointer-events: none;
-}
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
 
-h2, h3 {
-    margin-top: 0;
-    text-align: center;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: #ffffff;
-    text-shadow: 0 0 15px rgba(0, 212, 255, 0.6), 0 2px 5px black;
-}
+        input:focus, select:focus {
+            border-color: var(--primary);
+            background: rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+        }
 
-.sub-title {
-    text-align: center;
-    font-size: 15px;
-    margin-bottom: 20px;
-    font-weight: 700;
-}
+        button {
+            width: 100%;
+            padding: 16px; /* Reduced padding */
+            margin-top: 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: linear-gradient(135deg, rgba(0, 86, 179, 0.7), rgba(0, 163, 204, 0.7));
+            color: white;
+            font-weight: 900;
+            font-size: 16px; /* Scaled down from 18px */
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            text-shadow: 0 2px 4px black;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
 
-.note {
-    font-size: 13px;
-    text-transform: uppercase;
-    font-weight: 900;
-    text-align: center;
-    background: rgba(255, 0, 0, 0.7);
-    border: 2px solid #ffffff;
-    padding: 12px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-}
+        button:hover {
+            transform: scale(1.02);
+            filter: brightness(1.2);
+            background: linear-gradient(135deg, rgba(0, 86, 179, 0.9), rgba(0, 163, 204, 0.9));
+        }
 
-.input-group {
-    margin-bottom: 18px;
-}
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
 
-/* lighter inputs */
-input, select {
-    width: 100%;
-    padding: 16px 20px;
-    border-radius: 14px;
-    border: 2px solid #ffffff;
-    background: rgba(0, 0, 0, 0.4);
-    color: #ffffff;
-    font-size: 17px;
-    font-weight: 700;
-}
+        th {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 900;
+            color: #ffffff;
+            padding-bottom: 10px;
+            text-shadow: 0 2px 4px black;
+            border-bottom: 2px solid var(--primary);
+        }
 
-input:focus, select:focus {
-    border-color: var(--primary);
-    background: rgba(0, 0, 0, 0.6);
-    box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
-}
+        td {
+            padding: 12px; /* Reduced padding */
+            background: rgba(255, 255, 255, 0.05); 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 14px; /* Scaled down from 16px */
+            font-weight: 700;
+            text-shadow: 0 2px 4px black;
+        }
 
-button {
-    width: 100%;
-    padding: 20px;
-    margin-top: 10px;
-    border-radius: 16px;
-    border: 2px solid #ffffff;
-    background: linear-gradient(135deg, rgba(0,86,179,0.8), rgba(0,163,204,0.8));
-    color: white;
-    font-weight: 900;
-    font-size: 18px;
-    cursor: pointer;
-}
+        td:first-child { 
+            border-radius: 10px 0 0 10px; 
+            color: var(--text-highlight);
+            font-size: 15px;
+        }
+        td:last-child { border-radius: 0 10px 10px 0; }
 
-button:hover {
-    transform: scale(1.02);
-}
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5); 
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 10;
+            border-top: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
 
-table {
-    width: 100%;
-    border-spacing: 0 10px;
-}
+        #messageBox {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 12px;
+            background: rgba(0, 200, 83, 0.8);
+            border: 1px solid #fff;
+            color: white;
+            font-weight: 900;
+            display: none;
+            z-index: 2000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: slideIn 0.3s ease-out;
+        }
 
-td {
-    padding: 16px;
-    background: rgba(0,0,0,0.35);
-    border-radius: 12px;
-}
+        @media (max-width: 768px) {
+            .layout-grid { flex-direction: column; }
+            .card { padding: 20px; }
+            .container { padding-top: 20px; }
+        }
 
-.footer {
-    position: fixed;
-    bottom: 0;
-    width: 100%;
-    padding: 20px;
-    text-align: center;
-    background: rgba(0,0,0,0.7);
-    backdrop-filter: blur(10px);
-}
+        .rain-shirt {
+            position: fixed;
+            top: -100px;
+            z-index: 1500;
+            pointer-events: none;
+            animation: rain 3.5s cubic-bezier(0.1, 0, 0.9, 1) forwards;
+        }
 
-@media (max-width: 768px) {
-    .layout-grid { flex-direction: column; }
-}
-</style>
+        @keyframes rain {
+            0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 1; }
+            100% { transform: translateY(120vh) rotate(1080deg) scale(1.5); opacity: 0; }
+        }
+    </style>
 </head>
-
 <body>
 
 <div class="bg-overlay"></div>
 <div class="ambient-container" id="ambient"></div>
 
+<div id="messageBox"></div>
+
 <div class="container">
     <div class="layout-grid">
-
+        <!-- FORM -->
         <div class="card">
-            <h2>T-Shirt Size Preference</h2>
+            <h2>Size Preference</h2>
             <div class="sub-title">
                 Foundation Course | Batch 03/2026<br>
                 <strong>Janata Bank Staff College, Dhaka</strong>
@@ -234,52 +285,131 @@ td {
             <div class="note">⚠️ One submission per Bank ID</div>
 
             <div class="input-group">
-                <input type="text" placeholder="Enter Bank ID">
+                <input id="bankId" type="text" placeholder="Enter Bank ID" autocomplete="off">
             </div>
-
             <div class="input-group">
-                <input type="text" placeholder="Full Name">
+                <input id="name" type="text" placeholder="Full Name" autocomplete="off">
             </div>
-
             <div class="input-group">
-                <select>
-                    <option>Select Size</option>
+                <select id="size">
+                    <option value="" disabled selected>Select Your Size</option>
                     <option>S</option>
                     <option>M</option>
                     <option>L</option>
+                    <option>XL</option>
+                    <option>XXL</option>
+                    <option>3XL</option>
                 </select>
             </div>
 
-            <button>Submit Choice</button>
+            <button id="submitBtn" onclick="submitForm()">Submit Choice</button>
         </div>
 
+        <!-- TABLE -->
         <div class="card">
-            <h3>Size Guide</h3>
+            <h3>Size Guide (Inches)</h3>
             <table>
-                <tr><td>S</td><td>36</td><td>26</td></tr>
-                <tr><td>M</td><td>38</td><td>27</td></tr>
-                <tr><td>L</td><td>40</td><td>28</td></tr>
+                <thead>
+                    <tr><th>Size</th><th>Chest</th><th>Length</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>S</td><td>36</td><td>26</td></tr>
+                    <tr><td>M</td><td>38</td><td>27</td></tr>
+                    <tr><td>L</td><td>40</td><td>28</td></tr>
+                    <tr><td>XL</td><td>42</td><td>29</td></tr>
+                    <tr><td>XXL</td><td>44</td><td>30</td></tr>
+                    <tr><td>3XL</td><td>46</td><td>31</td></tr>
+                </tbody>
             </table>
+            <p style="font-size: 12px; color: #ffffff; font-weight: 800; text-align: center; margin-top: 10px; text-shadow: 0 2px 4px black;">
+                * Measurement might vary +/- 0.5 inch.
+            </p>
         </div>
-
     </div>
 </div>
 
-<script>
-function initAmbient() {
-    const container = document.getElementById("ambient");
-    const icons = ["👕","✨"];
-    for (let i = 0; i < 10; i++) {
-        let el = document.createElement("div");
-        el.className = "floating-shirt";
-        el.innerText = icons[Math.floor(Math.random()*icons.length)];
-        el.style.left = Math.random()*100+"vw";
-        el.style.top = Math.random()*100+"vh";
-        container.appendChild(el);
-    }
-}
-window.onload = initAmbient;
-</script>
+<div class="footer">
+    Developed with ❤️ by <b>MD ASIQUR RAHMAN</b>
+</div>
 
+<script>
+    function initAmbient() {
+        const container = document.getElementById("ambient");
+        const icons = ["👕", "👔", "✨"];
+        for (let i = 0; i < 10; i++) {
+            let el = document.createElement("div");
+            el.className = "floating-shirt";
+            el.innerText = icons[Math.floor(Math.random() * icons.length)];
+            el.style.left = Math.random() * 100 + "vw";
+            el.style.top = Math.random() * 100 + "vh";
+            el.style.animationDuration = (20 + Math.random() * 15) + "s";
+            container.appendChild(el);
+        }
+    }
+
+    function showMessage(text, color = "rgba(0, 200, 83, 0.8)") {
+        const box = document.getElementById("messageBox");
+        box.innerText = text;
+        box.style.backgroundColor = color;
+        box.style.display = "block";
+        setTimeout(() => { box.style.display = "none"; }, 4000);
+    }
+
+    function rainEffect() {
+        const icons = ["👕", "👚", "👕", "🎁"];
+        for (let i = 0; i < 40; i++) {
+            setTimeout(() => {
+                const el = document.createElement("div");
+                el.className = "rain-shirt";
+                el.innerText = icons[Math.floor(Math.random() * icons.length)];
+                el.style.left = Math.random() * 100 + "vw";
+                el.style.fontSize = (15 + Math.random() * 30) + "px";
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4000);
+            }, i * 60);
+        }
+    }
+
+    async function submitForm() {
+        const bankId = document.getElementById("bankId").value.trim();
+        const name = document.getElementById("name").value.trim();
+        const size = document.getElementById("size").value;
+        const btn = document.getElementById("submitBtn");
+
+        if (!bankId || !name || !size) {
+            showMessage("Please fill in all fields", "rgba(213, 0, 0, 0.8)");
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerText = "Processing...";
+
+        try {
+            const url = "https://script.google.com/macros/s/AKfycbyb6LI_3gZ1whtkwcwtTAbHt5bTD4RzsTuqFEYiLFZeAf7algFZdsXHMtPrYXMfIVoa/exec";
+            const response = await fetch(url, {
+                method: "POST",
+                body: JSON.stringify({ bankId, name, size })
+            });
+
+            const data = await response.json();
+            if (data.status === "duplicate") {
+                showMessage("Submission Failed: Already Voted!", "rgba(255, 109, 0, 0.8)");
+            } else {
+                rainEffect();
+                showMessage("Success! Your size has been recorded.");
+                document.getElementById("bankId").value = "";
+                document.getElementById("name").value = "";
+                document.getElementById("size").selectedIndex = 0;
+            }
+        } catch (error) {
+            showMessage("Connection Error. Please try again.", "rgba(213, 0, 0, 0.8)");
+        } finally {
+            btn.disabled = false;
+            btn.innerText = "Submit Choice";
+        }
+    }
+
+    window.onload = initAmbient;
+</script>
 </body>
 </html>
