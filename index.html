@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', sans-serif;
+      background: #111 url('https://i.imgur.com/jPoUsHK.jpeg') no-repeat center center;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.55);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 20px;
+      width: 95%;
+      max-width: 1100px;
+      padding: 20px;
+    }
+
+    .card {
+      flex: 1;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 20px;
+      color: white;
+    }
+
+    h2, h3 {
+      text-align: center;
+      font-weight: 300;
+    }
+
+    .sub-title {
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.85;
+      margin-bottom: 10px;
+    }
+
+    .note {
+      font-size: 12px;
+      text-align: center;
+      background: rgba(255,0,0,0.3);
+      padding: 6px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255,255,255,0.15);
+      color: white;
+    }
+
+    input::placeholder {
+      color: rgba(255,255,255,0.6);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #007bff, #00d4ff);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      filter: brightness(1.1);
+    }
+
+    table {
+      width: 100%;
+      text-align: center;
+      border-collapse: collapse;
+    }
+
+    td, th {
+      padding: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    th {
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+    }
+
+    .footer {
+      position: fixed;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="bg-overlay"></div>
+
+<div class="container">
+
+  <!-- FORM -->
+  <div class="card">
+    <h2>T-Shirt Order</h2>
+    <div class="sub-title">
+      Foundation Course | Batch 03/2026<br>
+      Janata Bank Staff College, Dhaka
+    </div>
+
+    <div class="note">Limit: 1 submission per ID</div>
+
+    <input id="bankId" placeholder="Enter Bank ID">
+    <input id="name" placeholder="Enter Full Name">
+
+    <select id="size">
+      <option value="">Select Size</option>
+      <option>S</option><option>M</option><option>L</option>
+      <option>XL</option><option>XXL</option><option>3XL</option>
+    </select>
+
+    <button onclick="submitForm()">Submit</button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="card">
+    <h3>Size Guide (Inches)</h3>
+    <table>
+      <tr><th>Size</th><th>Chest</th><th>Length</th></tr>
+      <tr><td>S</td><td>36</td><td>26</td></tr>
+      <tr><td>M</td><td>38</td><td>27</td></tr>
+      <tr><td>L</td><td>40</td><td>28</td></tr>
+      <tr><td>XL</td><td>42</td><td>29</td></tr>
+      <tr><td>XXL</td><td>44</td><td>30</td></tr>
+      <tr><td>3XL</td><td>46</td><td>31</td></tr>
+    </table>
+  </div>
+
+</div>
+
+<div class="footer">
+  Developed by <b>MD ASIQUR RAHMAN</b>
+</div>
+
+<script>
+async function submitForm() {
+  const bankId = document.getElementById("bankId").value.trim();
+  const name = document.getElementById("name").value.trim();
+  const size = document.getElementById("size").value;
+
+  if (!bankId || !name || !size) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  try {
+    const res = await fetch("https://script.google.com/macros/s/AKfycbyiZ_wpofxQ6ZZ4BUhZEiPpHh6VSWHY2mzqgM3lb1KkyMI2gPbYeCFT8peGnZDJTRM/exec", {
+      method: "POST",
+      body: JSON.stringify({
+        bankId: bankId,
+        name: name,
+        size: size
+      })
+    });
+
+    const data = await res.json();
+
+    if (data.status === "duplicate") {
+      alert("❌ This Bank ID already submitted!");
+    } else {
+      alert("✅ Submitted successfully!");
+      document.getElementById("bankId").value = "";
+      document.getElementById("name").value = "";
+      document.getElementById("size").selectedIndex = 0;
+    }
+
+  } catch (err) {
+    alert("⚠️ Error submitting form");
+  }
+}
+</script>
+
+</body>
+</html>
