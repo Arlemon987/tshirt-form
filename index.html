@@ -393,7 +393,7 @@
 
             const data = await response.json();
             if (data.status === "duplicate") {
-                showMessage("ERROR: T-Shirt Size of this person already Recorded!", "rgba(255, 109, 0, 0.8)");
+                showMessage("ERROR: T-Shirt Size of this person has been already Recorded!", "rgba(255, 109, 0, 0.8)");
             } else {
                 rainEffect();
                 showMessage("Success! Your size has been recorded.");
