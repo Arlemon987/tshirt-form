@@ -22,7 +22,7 @@ body, html {
   z-index: 0;
 }
 
-/* 👕 Ambient floating */
+/* 👕 Floating shirts */
 .ambient-container {
   position: fixed;
   width: 100%;
@@ -53,6 +53,7 @@ body, html {
   max-width: 1100px;
   margin: auto;
   padding-top: 60px;
+  padding-bottom: 60px; /* space for footer */
 }
 
 .card {
@@ -126,14 +127,22 @@ td, th {
 /* Footer */
 .footer {
   position: fixed;
-  bottom: 10px;
+  bottom: 8px;
+  left: 0;
   width: 100%;
   text-align: center;
   color: rgba(255,255,255,0.7);
   font-size: 12px;
+  z-index: 10;
 }
 
-/* 🌈 Rainfall */
+@media (max-width: 768px) {
+  .footer {
+    font-size: 11px;
+  }
+}
+
+/* 🌈 Rain */
 .rain-shirt {
   position: fixed;
   top: -80px;
@@ -200,7 +209,7 @@ Developed by <b>MD ASIQUR RAHMAN</b>
 </div>
 
 <script>
-/* 👕 Floating shirts */
+/* 👕 Floating */
 function initAmbient() {
   const container = document.getElementById("ambient");
   const icons = ["👕","👚","👔"];
@@ -215,7 +224,7 @@ function initAmbient() {
   }
 }
 
-/* 🌈 Rain effect */
+/* 🌈 Rain */
 function rainEffect() {
   const icons = ["👕","👚"];
   for (let i = 0; i < 40; i++) {
@@ -227,7 +236,7 @@ function rainEffect() {
       el.style.fontSize = (25 + Math.random()*30)+"px";
       document.body.appendChild(el);
       setTimeout(()=>el.remove(),3000);
-    }, i*80);
+    }, i*70);
   }
 }
 
@@ -253,8 +262,10 @@ async function submitForm() {
     if (data.status === "duplicate") {
       alert("Already submitted!");
     } else {
-      alert("Submitted successfully!");
-      rainEffect();
+      rainEffect(); // 🔥 instant
+      setTimeout(() => {
+        alert("Submitted successfully!");
+      }, 200);
     }
 
   } catch {
