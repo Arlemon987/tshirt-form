@@ -1,215 +1,268 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    body, html {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      font-family: 'Segoe UI', sans-serif;
-      background: #111 url('https://i.imgur.com/jPoUsHK.jpeg') no-repeat center center;
-      background-size: cover;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+<style>
+body, html {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background: #111 url('https://i.imgur.com/jPoUsHK.jpeg') no-repeat center center;
+  background-size: cover;
+  overflow-x: hidden;
+}
 
-    .bg-overlay {
-      position: fixed;
-      width: 100%;
-      height: 100%;
-      background: rgba(0,0,0,0.55);
-      z-index: 0;
-    }
+.bg-overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.55);
+  z-index: 0;
+}
 
-    .container {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      gap: 20px;
-      width: 95%;
-      max-width: 1100px;
-      padding: 20px;
-    }
+/* 👕 Ambient floating */
+.ambient-container {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
 
-    .card {
-      flex: 1;
-      background: rgba(255,255,255,0.12);
-      backdrop-filter: blur(8px);
-      border-radius: 20px;
-      padding: 20px;
-      color: white;
-    }
+.floating-shirt {
+  position: absolute;
+  font-size: 40px;
+  opacity: 0.25;
+  animation: float 20s linear infinite;
+}
 
-    h2, h3 {
-      text-align: center;
-      font-weight: 300;
-    }
+@keyframes float {
+  0% { transform: translate(-100px, 100vh) rotate(0deg); }
+  100% { transform: translate(110vw, -100px) rotate(360deg); }
+}
 
-    .sub-title {
-      text-align: center;
-      font-size: 12px;
-      opacity: 0.85;
-      margin-bottom: 10px;
-    }
+/* Layout */
+.container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 20px;
+  width: 95%;
+  max-width: 1100px;
+  margin: auto;
+  padding-top: 60px;
+}
 
-    .note {
-      font-size: 12px;
-      text-align: center;
-      background: rgba(255,0,0,0.3);
-      padding: 6px;
-      border-radius: 6px;
-      margin-bottom: 10px;
-    }
+.card {
+  flex: 1;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 20px;
+  color: white;
+}
 
-    input, select {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 10px;
-      border-radius: 8px;
-      border: none;
-      background: rgba(255,255,255,0.15);
-      color: white;
-    }
+h2, h3 {
+  text-align: center;
+  font-weight: 300;
+}
 
-    input::placeholder {
-      color: rgba(255,255,255,0.6);
-    }
+.sub-title {
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.85;
+}
 
-    button {
-      width: 100%;
-      padding: 12px;
-      border-radius: 10px;
-      border: none;
-      background: linear-gradient(135deg, #007bff, #00d4ff);
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
+.note {
+  font-size: 12px;
+  text-align: center;
+  background: rgba(255,0,0,0.3);
+  padding: 6px;
+  border-radius: 6px;
+  margin: 10px 0;
+}
 
-    button:hover {
-      filter: brightness(1.1);
-    }
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.15);
+  color: white;
+}
 
-    table {
-      width: 100%;
-      text-align: center;
-      border-collapse: collapse;
-    }
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #007bff, #00d4ff);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-    td, th {
-      padding: 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
+table {
+  width: 100%;
+  text-align: center;
+  border-collapse: collapse;
+}
 
-    th {
-      font-size: 12px;
-      opacity: 0.7;
-    }
+td, th {
+  padding: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
 
-    @media (max-width: 768px) {
-      .container {
-        flex-direction: column;
-      }
-    }
+/* 📱 Mobile */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+}
 
-    .footer {
-      position: fixed;
-      bottom: 10px;
-      width: 100%;
-      text-align: center;
-      color: rgba(255,255,255,0.7);
-      font-size: 12px;
-    }
-  </style>
+/* Footer */
+.footer {
+  position: fixed;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+}
+
+/* 🌈 Rainfall */
+.rain-shirt {
+  position: fixed;
+  top: -80px;
+  font-size: 40px;
+  z-index: 999;
+  animation: rain 3s linear forwards;
+}
+
+@keyframes rain {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+</style>
 </head>
 
 <body>
 
 <div class="bg-overlay"></div>
+<div class="ambient-container" id="ambient"></div>
 
 <div class="container">
 
-  <!-- FORM -->
-  <div class="card">
-    <h2>T-Shirt Order</h2>
-    <div class="sub-title">
-      Foundation Course | Batch 03/2026<br>
-      Janata Bank Staff College, Dhaka
-    </div>
+<!-- FORM -->
+<div class="card">
+<h2>T-Shirt Order</h2>
 
-    <div class="note">Limit: 1 submission per ID</div>
+<div class="sub-title">
+Foundation Course | Batch 03/2026<br>
+Janata Bank Staff College
+</div>
 
-    <input id="bankId" placeholder="Enter Bank ID">
-    <input id="name" placeholder="Enter Full Name">
+<div class="note">Limit: 1 submission per ID</div>
 
-    <select id="size">
-      <option value="">Select Size</option>
-      <option>S</option><option>M</option><option>L</option>
-      <option>XL</option><option>XXL</option><option>3XL</option>
-    </select>
+<input id="bankId" placeholder="Bank ID">
+<input id="name" placeholder="Full Name">
 
-    <button onclick="submitForm()">Submit</button>
-  </div>
+<select id="size">
+<option value="">Select Size</option>
+<option>S</option><option>M</option><option>L</option>
+<option>XL</option><option>XXL</option><option>3XL</option>
+</select>
 
-  <!-- TABLE -->
-  <div class="card">
-    <h3>Size Guide (Inches)</h3>
-    <table>
-      <tr><th>Size</th><th>Chest</th><th>Length</th></tr>
-      <tr><td>S</td><td>36</td><td>26</td></tr>
-      <tr><td>M</td><td>38</td><td>27</td></tr>
-      <tr><td>L</td><td>40</td><td>28</td></tr>
-      <tr><td>XL</td><td>42</td><td>29</td></tr>
-      <tr><td>XXL</td><td>44</td><td>30</td></tr>
-      <tr><td>3XL</td><td>46</td><td>31</td></tr>
-    </table>
-  </div>
+<button onclick="submitForm()">Submit</button>
+</div>
+
+<!-- TABLE -->
+<div class="card">
+<h3>Size Guide</h3>
+<table>
+<tr><th>Size</th><th>Chest</th><th>Length</th></tr>
+<tr><td>S</td><td>36</td><td>26</td></tr>
+<tr><td>M</td><td>38</td><td>27</td></tr>
+<tr><td>L</td><td>40</td><td>28</td></tr>
+<tr><td>XL</td><td>42</td><td>29</td></tr>
+<tr><td>XXL</td><td>44</td><td>30</td></tr>
+<tr><td>3XL</td><td>46</td><td>31</td></tr>
+</table>
+</div>
 
 </div>
 
 <div class="footer">
-  Developed by <b>MD ASIQUR RAHMAN</b>
+Developed by <b>MD ASIQUR RAHMAN</b>
 </div>
 
 <script>
+/* 👕 Floating shirts */
+function initAmbient() {
+  const container = document.getElementById("ambient");
+  const icons = ["👕","👚","👔"];
+
+  for (let i = 0; i < 10; i++) {
+    let el = document.createElement("div");
+    el.className = "floating-shirt";
+    el.innerText = icons[Math.floor(Math.random()*icons.length)];
+    el.style.left = Math.random()*100+"vw";
+    el.style.animationDuration = (15 + Math.random()*10)+"s";
+    container.appendChild(el);
+  }
+}
+
+/* 🌈 Rain effect */
+function rainEffect() {
+  const icons = ["👕","👚"];
+  for (let i = 0; i < 40; i++) {
+    setTimeout(() => {
+      let el = document.createElement("div");
+      el.className = "rain-shirt";
+      el.innerText = icons[Math.floor(Math.random()*icons.length)];
+      el.style.left = Math.random()*100+"vw";
+      el.style.fontSize = (25 + Math.random()*30)+"px";
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),3000);
+    }, i*80);
+  }
+}
+
+/* 🚀 Submit */
 async function submitForm() {
   const bankId = document.getElementById("bankId").value.trim();
   const name = document.getElementById("name").value.trim();
   const size = document.getElementById("size").value;
 
   if (!bankId || !name || !size) {
-    alert("Please fill all fields");
+    alert("Fill all fields");
     return;
   }
 
   try {
     const res = await fetch("https://script.google.com/macros/s/AKfycbyiZ_wpofxQ6ZZ4BUhZEiPpHh6VSWHY2mzqgM3lb1KkyMI2gPbYeCFT8peGnZDJTRM/exec", {
       method: "POST",
-      body: JSON.stringify({
-        bankId: bankId,
-        name: name,
-        size: size
-      })
+      body: JSON.stringify({ bankId, name, size })
     });
 
     const data = await res.json();
 
     if (data.status === "duplicate") {
-      alert("❌ This Bank ID already submitted!");
+      alert("Already submitted!");
     } else {
-      alert("✅ Submitted successfully!");
-      document.getElementById("bankId").value = "";
-      document.getElementById("name").value = "";
-      document.getElementById("size").selectedIndex = 0;
+      alert("Submitted successfully!");
+      rainEffect();
     }
 
-  } catch (err) {
-    alert("⚠️ Error submitting form");
+  } catch {
+    alert("Error submitting");
   }
 }
+
+window.onload = initAmbient;
 </script>
 
 </body>
